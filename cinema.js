@@ -16,6 +16,7 @@
   const toggle = document.querySelector('#motion-toggle');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(pointer:fine)');
+  const lightDevice = matchMedia('(max-width:900px),(pointer:coarse)');
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
   let manualPause = false;
@@ -93,7 +94,7 @@
   let particleFrame=0;
   function particles(time){
     particleFrame=0;
-    if(!enabled||!heroOnscreen||document.hidden||!context)return;
+    if(!enabled||!heroOnscreen||document.hidden||!context||lightDevice.matches)return;
     if(time-lastTime>32){
       context.clearRect(0,0,canvasWidth,canvasHeight);
       motes.forEach(m=>{
@@ -107,7 +108,7 @@
     }
     particleFrame=requestAnimationFrame(particles);
   }
-  function startParticles(){if(!particleFrame && enabled && heroOnscreen && !document.hidden)particleFrame=requestAnimationFrame(particles);}
+  function startParticles(){if(lightDevice.matches)return;if(!particleFrame && enabled && heroOnscreen && !document.hidden)particleFrame=requestAnimationFrame(particles);}
   function toggleLabels(){
     const tr=root.lang==='tr';
     toggle.setAttribute('aria-pressed',String(!enabled));
