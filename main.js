@@ -43,6 +43,13 @@
   nav.addEventListener('click', function (e) {
     if (e.target.tagName === 'A') { burger.classList.remove('open'); nav.classList.remove('open'); }
   });
+  function closeMenu(){ burger.classList.remove('open'); nav.classList.remove('open'); }
+  document.addEventListener('click', function (e) {
+    if (!nav.classList.contains('open')) return;
+    if (nav.contains(e.target) || burger.contains(e.target)) return;
+    closeMenu();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
   /* ---- top bar solid on scroll + progress bar ---- */
   var topbar = document.getElementById('topbar');
