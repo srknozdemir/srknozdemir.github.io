@@ -338,8 +338,10 @@ em{font-style:italic}
   .nav.open{transform:none}
   .nav a{font-size:1.15rem;color:var(--ink)}
   .burger{display:flex}
-  .hero-inner{grid-template-columns:1fr;gap:0}
-  .hero-portrait{display:none}
+  .hero-inner{grid-template-columns:1fr;gap:1.4rem}
+  .hero-portrait{display:block;justify-self:start;max-width:290px;margin:.6rem 0 0}
+  .hero-portrait img{height:clamp(240px,38vh,330px);object-position:50% 78%}
+  .scene-hero{justify-content:flex-start;padding:calc(var(--header-h) + 2rem) 0 2.4rem}
   .scene-split{grid-template-columns:1fr}
   .split-media{min-height:62vh;order:-1}
   .portrait img{max-width:330px}
